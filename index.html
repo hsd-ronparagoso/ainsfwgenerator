@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Lightning landing page template with animated storm effects and a glowing gold call-to-action button." />
+<title>Lightning Landing Template</title>
+<style>
+  * { box-sizing: border-box; }
+
+  :root {
+    --gold: #f4bb4a;
+    --gold-bright: #ffe08a;
+    --gold-mid: #d2a269;
+    --gold-deep: #a67c2d;
+    --ink: #070504;
+    --panel: #120c08;
+    --text: #f5f0e6;
+  }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    font-family: "Segoe UI", Georgia, "Times New Roman", serif;
+    position: relative;
+    color: var(--text);
+    background: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* Background layer: dark gradient overlay on top of assets/background.jpg */
+  .page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      linear-gradient(180deg, rgba(7, 5, 4, 0.72) 0%, rgba(7, 5, 4, 0.55) 45%, rgba(7, 5, 4, 0.82) 100%),
+      radial-gradient(ellipse at 50% 20%, rgba(244, 187, 74, 0.18), transparent 55%),
+      url("assets/background.jpg") center / cover no-repeat,
+      #0d0906;
+    transform: scale(1.02);
+  }
+
+  /* Animated lightning flashes + bolts */
+  .lightning {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .lightning-flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 20%, rgba(255, 248, 220, 0.55), rgba(244, 187, 74, 0.08) 35%, transparent 70%);
+    opacity: 0;
+    animation: sky-flash 7s ease-in-out infinite;
+  }
+
+  .lightning-flash.delay {
+    animation-delay: 3.4s;
+    animation-duration: 9s;
+  }
+
+  .bolt {
+    position: absolute;
+    width: min(42vw, 220px);
+    height: auto;
+    opacity: 0;
+    filter: drop-shadow(0 0 8px rgba(255, 248, 200, 0.95)) drop-shadow(0 0 18px rgba(244, 187, 74, 0.85));
+  }
+
+  .bolt-1 {
+    top: -2%;
+    left: 8%;
+    transform: rotate(-8deg);
+    animation: strike 7s ease-in-out infinite;
+  }
+
+  .bolt-2 {
+    top: 5%;
+    right: 6%;
+    width: min(36vw, 180px);
+    transform: rotate(12deg) scaleX(-1);
+    animation: strike 9s ease-in-out 3.4s infinite;
+  }
+
+  .bolt-3 {
+    top: 18%;
+    left: 42%;
+    width: min(28vw, 140px);
+    transform: rotate(4deg);
+    animation: strike 8.2s ease-in-out 1.6s infinite;
+  }
+
+  @keyframes sky-flash {
+    0%, 86%, 100% { opacity: 0; }
+    88% { opacity: 0.85; }
+    90% { opacity: 0.15; }
+    92% { opacity: 0.7; }
+    95% { opacity: 0; }
+  }
+
+  @keyframes strike {
+    0%, 86%, 100% { opacity: 0; }
+    88% { opacity: 1; }
+    90% { opacity: 0.2; }
+    92% { opacity: 0.95; }
+    95% { opacity: 0; }
+  }
+
+  /* Mobile-first centered content column */
+  .container {
+    position: relative;
+    z-index: 2;
+    max-width: 400px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .logo {
+    display: block;
+    margin: 0 auto 10px;
+    max-width: 200px;
+    height: auto;
+  }
+
+  .welcome {
+    max-width: 350px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  /* Typewriter heading */
+  .welcome h3 {
+    font-size: 14px;
+    color: var(--gold-bright);
+    text-shadow: 0 0 12px rgba(244, 187, 74, 0.45);
+    overflow: hidden;
+    border-right: 0.15em solid var(--gold);
+    white-space: nowrap;
+    letter-spacing: 0.09em;
+    margin: 0 auto;
+    width: fit-content;
+    animation: typing 3.5s steps(30, end), blink-caret 0.75s step-end infinite;
+  }
+
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--gold); }
+  }
+
+  .banner {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin-top: 16px;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow:
+      0 0 0 1px rgba(244, 187, 74, 0.35),
+      0 12px 40px rgba(0, 0, 0, 0.55),
+      0 0 28px rgba(244, 187, 74, 0.18);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: block;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .footer-note {
+    text-align: center;
+    color: var(--gold-bright);
+    margin-top: 16px;
+    font-size: 13px;
+  }
+
+  .footer-note a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  /* Animated gold-gradient border / glow button */
+  .glow-on-hover {
+    border: none;
+    outline: none;
+    color: var(--gold);
+    background: var(--panel);
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+    border-radius: 10px;
+    text-shadow: 0 0 10px rgba(244, 187, 74, 0.35);
+  }
+
+  .glow-on-hover:before {
+    content: '';
+    background: linear-gradient(
+      88deg,
+      var(--gold-bright),
+      var(--gold-deep),
+      var(--gold),
+      #2a1a08,
+      var(--gold-bright),
+      var(--gold-deep),
+      var(--gold),
+      #2a1a08
+    );
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    background-size: 400%;
+    z-index: -1;
+    filter: blur(5px);
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    animation: glowing 20s linear infinite;
+    opacity: 1;
+    border-radius: 10px;
+  }
+
+  .glow-on-hover:after {
+    z-index: -1;
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #1a120a 0%, #0c0906 100%);
+    left: 0;
+    top: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(244, 187, 74, 0.25);
+  }
+
+  @keyframes glowing {
+    0% { background-position: 0 0; }
+    50% { background-position: 400% 0; }
+    100% { background-position: 0 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <div class="lightning" aria-hidden="true">
+    <div class="lightning-flash"></div>
+    <div class="lightning-flash delay"></div>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <defs>
+        <linearGradient id="boltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fff8dc"></stop>
+          <stop offset="45%" stop-color="#f4bb4a"></stop>
+          <stop offset="100%" stop-color="#d2a269"></stop>
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg class="bolt bolt-1" viewBox="0 0 80 220" xmlns="http://www.w3.org/2000/svg">
+      <path d="M48 2 L30 90 H46 L24 218 L62 98 H44 Z" fill="url(#boltGrad)" opacity="0.92"></path>
+      <path d="M46 8 L32 88 H46 L30 200" fill="none" stroke="#fff8dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+    <svg class="bolt bolt-2" viewBox="0 0 80 220" xmlns="http://www.w3.org/2000/svg">
+      <path d="M48 2 L30 90 H46 L24 218 L62 98 H44 Z" fill="url(#boltGrad)" opacity="0.92"></path>
+      <path d="M46 8 L32 88 H46 L30 200" fill="none" stroke="#fff8dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+    <svg class="bolt bolt-3" viewBox="0 0 80 220" xmlns="http://www.w3.org/2000/svg">
+      <path d="M48 2 L30 90 H46 L24 218 L62 98 H44 Z" fill="url(#boltGrad)" opacity="0.92"></path>
+      <path d="M46 8 L32 88 H46 L30 200" fill="none" stroke="#fff8dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+
+  <div class="container">
+    <header>
+      <a href="#">
+        <img class="logo" src="assets/logo.png" alt="Your Brand" />
+      </a>
+    </header>
+
+    <div class="welcome">
+        <h3>Situs Toto Togel 4D Berkelas</h3>
+          </div>
+
+    <img class="banner" src="assets/banner.jpg" alt="" />
+
+<a href="https://dragon222site.org/daftarya" role="button" class="btn-primary glow-on-hover">LOGIN</a>
+<a href="https://dragon222site.org/daftarya" role="button" class="btn-secondary glow-on-hover">SIGN UP</a>
+
+      <p class="copyright"> @ Copyright 2026 <a href="https://dragon222games.com/" rel="noopener noreferrer">DRAGON222</a> - YoursSEO</p>  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
